@@ -22,8 +22,9 @@ const port = process.env.PORT || 3000;
 // FIREBASE ADMIN CONFIGURATION
 // =====================================
 
-const serviceAccount = require('./serviceAccountKey.json');
-
+const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT
+  ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
+  : require('./shopping-a514a-firebase-adminsdk-fbsvc-1ccff07786.json');
 initializeApp({
   credential: cert(serviceAccount)
 });
