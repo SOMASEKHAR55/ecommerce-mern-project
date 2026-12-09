@@ -2,13 +2,12 @@ import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyD8EQjAtJrjjFIM84WjzkhUNaik_gqOdVo",
-  authDomain: "clothing-store-5dbc2.firebaseapp.com",
-  projectId: "clothing-store-5dbc2",
-  storageBucket: "clothing-store-5dbc2.appspot.com",
-  messagingSenderId: "433718608544",
-  appId: "1:433718608544:web:df9578d14f80ba8bfa3fc5",
-  measurementId: "G-V6KHQ488ZM"
+  apiKey: "AIzaSyAlod9jBxXQ0LXOXXqKGuxtmq973JXjvlA",
+  authDomain: "shopping-a514a.firebaseapp.com",
+  projectId: "shopping-a514a",
+  storageBucket: "shopping-a514a.firebasestorage.app",
+  messagingSenderId: "993034920345",
+  appId: "1:993034920345:web:30095e1dd2987bbf9e7308"
 };
 
 const app = initializeApp(firebaseConfig);

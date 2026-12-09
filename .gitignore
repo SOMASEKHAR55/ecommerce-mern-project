@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 node_modules/
 .env
+serviceAccountKey.json
+*-firebase-adminsdk-*.json

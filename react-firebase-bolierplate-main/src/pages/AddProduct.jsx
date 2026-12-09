@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { auth } from "../firebase";
+import "./AddProduct.css";
+import API_BASE_URL from '../api';
 
 const AddProduct = () => {
   const [product, setProduct] = useState({
@@ -8,62 +11,138 @@ const AddProduct = () => {
     imageUrl: "",
   });
 
+  const [loading, setLoading] = useState(false);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setProduct((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Product Submitted:", product);
-    // You can add logic to push to Firebase Firestore or your backend API here
+
+    try {
+      setLoading(true);
+
+      const user = auth.currentUser;
+
+      if (!user) {
+        alert("Please login first.");
+        return;
+      }
+
+      const token = await user.getIdToken();
+
+      const response = await fetch(
+        `${API_BASE_URL}/api/fakestores`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            id: Date.now(),
+            title: product.title,
+            price: Number(product.price),
+            description: product.description,
+            image: product.imageUrl,
+          }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || result.message || "Product could not be added.");
+      }
+
+      alert("Product added successfully!");
+
+      setProduct({
+        title: "",
+        price: "",
+        description: "",
+        imageUrl: "",
+      });
+    } catch (error) {
+      console.error("Add product error:", error);
+      alert(error.message || "Something went wrong.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="p-6 max-w-md mx-auto bg-white rounded-xl shadow-md mt-10">
-      <h2 className="text-2xl font-semibold mb-4 text-center">Add New Product</h2>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <input
-          type="text"
-          name="title"
-          placeholder="Product Title"
-          value={product.title}
-          onChange={handleChange}
-          className="w-full p-2 border rounded"
-          required
-        />
-        <input
-          type="number"
-          name="price"
-          placeholder="Price"
-          value={product.price}
-          onChange={handleChange}
-          className="w-full p-2 border rounded"
-          required
-        />
-        <textarea
-          name="description"
-          placeholder="Description"
-          value={product.description}
-          onChange={handleChange}
-          className="w-full p-2 border rounded"
-          required
-        />
-        <input
-          type="text"
-          name="imageUrl"
-          placeholder="Image URL"
-          value={product.imageUrl}
-          onChange={handleChange}
-          className="w-full p-2 border rounded"
-        />
-        <button
-          type="submit"
-          className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
-        >
-          Add Product
-        </button>
-      </form>
+    <div className="add-product-page">
+      <div className="add-product-container">
+        <div className="add-product-header">
+          <div>
+            <span className="admin-label">ADMIN PANEL</span>
+            <h2>Add New Product</h2>
+            <p>Enter product details to add a new item to your store.</p>
+          </div>
+          <div className="product-icon">＋</div>
+        </div>
+
+        <form onSubmit={handleSubmit} className="add-product-form">
+          <div className="form-field">
+            <label>Product Title</label>
+            <input
+              type="text"
+              name="title"
+              placeholder="Enter product name"
+              value={product.title}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-field">
+            <label>Product Price (₹)</label>
+            <input
+              type="number"
+              name="price"
+              placeholder="Enter product price"
+              min="0"
+              value={product.price}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-field">
+            <label>Product Description</label>
+            <textarea
+              name="description"
+              placeholder="Write a brief product description..."
+              value={product.description}
+              onChange={handleChange}
+              rows="5"
+              required
+            />
+          </div>
+
+          <div className="form-field">
+            <label>Product Image URL</label>
+            <input
+              type="url"
+              name="imageUrl"
+              placeholder="https://example.com/product-image.jpg"
+              value={product.imageUrl}
+              onChange={handleChange}
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="add-product-btn"
+            disabled={loading}
+          >
+            {loading ? "Adding Product..." : "Add Product"}
+          </button>
+        </form>
+      </div>
     </div>
   );
 };

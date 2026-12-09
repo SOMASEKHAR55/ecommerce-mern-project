@@ -1,12 +1,19 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
-html, body {
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
   height: 100%;
   margin: 0;
   padding: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Poppins', sans-serif;
 }
 
+/* Welcome Container */
 
 .welcome-container {
   height: 100vh;
@@ -32,75 +39,108 @@ html, body {
   overflow: hidden;
 }
 
+/* Welcome Heading */
+
 .welcome-title {
   font-size: 3rem;
+  font-weight: 700;
   margin-bottom: 1rem;
+  color: #fff1c7;
   text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
   animation: floatText 3s ease-in-out infinite alternate;
 }
 
+/* Welcome Subtitle */
+
 .welcome-subtitle {
   font-size: 1.25rem;
+  font-weight: 400;
   margin-bottom: 2rem;
   color: #f0f0f0;
   text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
   animation: fadeIn 2s ease forwards;
 }
 
+/* Welcome Button */
 
 .welcome-button {
   padding: 0.9rem 2.2rem;
+  font-family: 'Poppins', sans-serif;
   font-size: 1.1rem;
-  background: linear-gradient(135deg, #6a11cb, #2575fc, #00b894);
-  color: white;
-  border: none;
+  font-weight: 600;
+
+  background: linear-gradient(
+    135deg,
+    #142b50,
+    #1e3c72,
+    #2a5298
+  );
+
+  color: #fff1c7;
+  border: 1px solid #f5c96a;
   border-radius: 50px;
+
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
   animation: pulse 2.5s infinite ease-in-out;
 }
 
 .welcome-button:hover {
-  background: linear-gradient(135deg, #b71b51, #1b1485, #74b9ff);
-  color: whitesmoke;
+  background: linear-gradient(
+    135deg,
+    #2a5298,
+    #1e3c72,
+    #142b50
+  );
+
+  color: white;
+  border-color: #fff1c7;
+
   transform: scale(1.08);
-  box-shadow: 0 0 25px #f9d423;
+
+  box-shadow: 0 0 25px rgba(245, 201, 106, 0.45);
 }
 
+/* Login Link */
 
 .welcome-login-link {
   margin-top: 1.5rem;
   font-size: 1rem;
-  color: #ffffff;
-  
+  font-weight: 500;
+  color: #fff1c7;
+
   cursor: pointer;
   transition: color 0.3s, text-shadow 0.3s;
+
   animation: fadeIn 3s ease forwards;
 }
 
 .welcome-login-link:hover {
-  color: white;
+  color: #f5c96a;
   text-decoration: underline;
-  text-shadow: 0 0 10px #1457bb;
+  text-shadow: 0 0 10px rgba(245, 201, 106, 0.6);
 }
 
+/* Animations */
 
 @keyframes floatText {
   from {
     transform: translateY(0px);
   }
+
   to {
     transform: translateY(-10px);
   }
 }
-
 
 @keyframes fadeIn {
   from {
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -110,14 +150,53 @@ html, body {
 @keyframes pulse {
   0% {
     transform: scale(1);
-    box-shadow: 0 0 0 rgba(255, 78, 80, 0.7);
+    box-shadow: 0 0 0 rgba(245, 201, 106, 0);
   }
+
   70% {
     transform: scale(1.03);
-    box-shadow: 0 0 10px rgba(255, 78, 80, 0.5);
+    box-shadow: 0 0 10px rgba(245, 201, 106, 0.4);
   }
+
   100% {
     transform: scale(1);
-    box-shadow: 0 0 0 rgba(255, 78, 80, 0.0);
+    box-shadow: 0 0 0 rgba(245, 201, 106, 0);
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+  .welcome-container {
+    padding: 1.5rem;
+    background-attachment: scroll;
+  }
+
+  .welcome-title {
+    font-size: 2rem;
+  }
+
+  .welcome-subtitle {
+    font-size: 1rem;
+  }
+
+  .welcome-button {
+    padding: 0.8rem 1.8rem;
+    font-size: 1rem;
+  }
+
+  .welcome-login-link {
+    font-size: 0.9rem;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-title,
+  .welcome-subtitle,
+  .welcome-button,
+  .welcome-login-link {
+    animation: none;
   }
 }
